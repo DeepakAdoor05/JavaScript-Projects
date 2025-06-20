@@ -1,6 +1,11 @@
 let boxes = document.querySelectorAll(".box");
-let resetBtn = document.querySelector(".reset-btn");
+let resetBtn = document.querySelector("#reset-btn");
 let turnO = true;   // playerO , false => playerX
+
+let newGameBtn = document.querySelector("#new-btn");
+let msgContainer = document.querySelector(".msg-container");
+let msg = document.querySelector("#msg");
+
 const winPatterns = [
     [0,1,2],
     [0,3,6],
@@ -27,6 +32,30 @@ boxes.forEach(box => {
     });
 });
 
+const resetGame = () => {
+    turnO = true;
+    enableBoxes();
+    msgContainer.classList.add("hide");
+};
+
+const disableBoxes = () => {
+    for (let box of boxes) {
+        box.disabled = true;
+    }
+};
+
+const enableBoxes = () => {
+    for (let box of boxes) {
+        box.disabled = false;
+        box.innerText = "";
+    }
+};
+
+const showWinner = (winner) => {
+    msg.innerText = `Congratulations, winner is ${winner}`;
+    msgContainer.classList.remove("hide");
+};
+
 const checkWinner = () => {
     for (let pattern of winPatterns) {
         // console.log(pattern[0], pattern[1], pattern[2]);
@@ -41,9 +70,13 @@ const checkWinner = () => {
         
         if (pos1Val != "" && pos2Val != "" && pos3Val != ""){
             if(pos1Val === pos2Val && pos2Val === pos3Val){
-                console.log("check winner");
                 console.log("Winner",pos1Val);
+                showWinner(pos1Val)
+                disableBoxes();
             }
         }
     }
 }
+
+newGameBtn.addEventListener("click", resetGame);
+resetBtn.addEventListener("click", resetGame);
