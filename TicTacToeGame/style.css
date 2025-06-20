@@ -2,10 +2,12 @@
     margin: 0;
     padding: 0;
 }
+
 body {
     background-color: #548687;
     text-align: center;
 }
+
 .container {
     height: 70vh;
     display: flex;
@@ -40,4 +42,26 @@ body {
     color: #fff;
     border-radius: 1rem;
     border: none;
+}
+
+#new-btn {
+    padding: 1rem;
+    font-size: 1.25rem;
+    background-color: #191913;
+    color: #fff;
+    border-radius: 1rem;
+    border: none;
+}
+
+#msg {
+    font-size: 5vmin;
+    color: #fffc7f;
+}
+
+.msg-container {
+    height: 30vmin;
+}
+
+.hide {
+    display: none;
 }
